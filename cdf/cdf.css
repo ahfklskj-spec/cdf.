@@ -314,37 +314,32 @@ body,button,input{font-weight:700}
 #screen-result .song .song-t .st{display:inline-block}
 #screen-result .song > .song-t{font-size:32px}
 
-/* ===== 아티스트 사진 잘림 방지 + 작은 화면 비율 축소 ===== */
+/* ===== 찰떡궁합 화면: 아티스트 사진이 잘리지 않게 (기종별 대응) ===== */
+/* 사진은 남는 높이를 채우고, 너무 납작해지지 않게 최소 높이를 지켜요.
+   화면이 아주 낮으면 사진이 줄어드는 대신 화면이 스크롤돼요. */
 #screen-match .photo{
-  flex:0 1 auto;
-  width:min(100%, 330px);
-  max-height:42dvh;
-  aspect-ratio:1 / 1;
-  margin:0 auto 2.2vh;
+  flex:1 1 0;
+  width:auto;
+  min-height:260px;
+  max-height:min(100vw, 460px);
+  aspect-ratio:auto;
+  margin:0 8px 2vh;
   background-color:#181818;
-  background-position:center;
+  background-size:cover;
+  background-position:center 20%;
   background-repeat:no-repeat;
-  background-size:contain; /* 사진 전체가 안 잘리게 표시 (꽉 채우려면 cover로 변경) */
 }
 
-@media (max-width:410px){
-  .app:not([data-screen="result"]){
-    zoom:0.94;
-  }
+/* 화면이 낮은 폰: 글자와 여백을 줄여서 사진 자리를 확보 */
+@media (max-height:800px){
+  .logo{margin-top:22px;margin-bottom:16px}
+  .logo img{width:108px}
+  #screen-match .m-top{font-size:clamp(24px,7.4vw,30px)}
+  #screen-match .m-name{font-size:clamp(38px,12vw,50px);margin:2px 0 1.2vh}
+  #screen-match .m-desc{font-size:clamp(15px,4.4vw,18px);margin-bottom:1.2vh}
 }
 
-@media (max-width:365px){
-  .app:not([data-screen="result"]){
-    zoom:0.88;
-  }
-}
-
+/* 로딩 화면 링: 낮은 화면에서 줄이기 */
 @media (max-height:740px){
-  #screen-match .photo{
-    max-height:36dvh;
-  }
-  .load-ring{
-    width:min(210px,56vw,28vh);
-    height:min(210px,56vw,28vh);
-  }
+  .load-ring{width:min(210px,56vw,28vh);height:min(210px,56vw,28vh)}
 }
