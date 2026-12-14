@@ -1,0 +1,315 @@
+/* ===== 폰트 설정: 여기만 바꾸면 전체에 적용돼요 =====
+   1) 폰트 파일을 fonts/ 폴더에 넣고 아래처럼 등록
+   @font-face{font-family:'MyPoint';src:url('fonts/MyPoint.woff2') format('woff2');}
+   2) 아래 변수에 폰트 이름 입력 (--font-point: 초록 손글씨 느낌 문구용) */
+:root{--font-main:'Pretendard',sans-serif;--font-point:'Pretendard',sans-serif}
+:root{--g:#00ff00;--o:#ff4d00;--bg:#000;--card:#2b2b2b;--box:#333}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;font-family:var(--font-main);color:#fff;-webkit-font-smoothing:antialiased}
+.app{max-width:430px;min-height:100vh;margin:0 auto;background:#000 url('cdf_picture/background.png') center top/100% auto repeat-y;padding:28px 24px 48px;padding-top:max(28px,env(safe-area-inset-top));overflow:hidden}
+.logo{text-align:center;margin-bottom:28px}
+.logo img{width:150px;max-width:60%}
+.screen{display:none}.screen.active{display:block}
+.hero{font-size:40px;font-weight:800;line-height:1.25;letter-spacing:-2px}
+.hero em{font-style:normal;color:var(--o)}
+.hero mark{background:var(--o);color:#fff;padding:0 6px}
+.sub-green{color:var(--g);font-size:25px;font-weight:700;letter-spacing:-1.5px;margin:14px 0 30px}
+.btn{width:100%;height:52px;border:0;border-radius:18px;background:var(--g);color:#000;font:700 18px var(--font-main);cursor:pointer;margin-top:8px}
+.btn:active{transform:scale(.98)}
+.btn.sub{margin-top:12px}
+.art{display:block;width:100%;margin-top:30px}.art.small{width:70%;margin:12px auto}
+.title-green{color:var(--g);font-size:32px;font-weight:800;letter-spacing:-1.5px}
+.desc{color:#ccc;font-size:14px;line-height:1.4;margin:8px 0 28px}
+.label{display:block;font-size:22px;font-weight:700;margin:18px 0 10px}
+.field{width:100%;height:50px;border:2px solid var(--g);border-radius:18px;background:transparent;color:#fff;font:600 17px var(--font-main);padding:0 18px;outline:none}
+.field::placeholder{color:#777}
+.row3{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px}
+.error{color:var(--o);font-size:14px;min-height:20px;margin:12px 0 4px}
+.ask{font-family:var(--font-point);color:var(--g);text-align:center;font-size:26px;font-weight:800;margin-top:34px}
+.foot{font-family:var(--font-point);text-align:center;font-size:14px;font-weight:700;margin-top:14px}
+/* 분석 중 */
+.load-title{text-align:center;font-size:34px;font-weight:800;letter-spacing:-2px;line-height:1.35;margin:70px 0 60px}
+.load-ring{position:relative;width:260px;height:260px;margin:0 auto 60px;display:flex;align-items:center;justify-content:center}
+.load-ring img{width:55%;position:relative}
+.ring-spin{position:absolute;inset:0;border-radius:50%;border:12px solid var(--g);border-top-color:#0a3d0a;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-msg{font-family:var(--font-point);text-align:center;color:var(--g);font-size:24px;font-weight:800;line-height:1.6;letter-spacing:-1px}
+
+/* 결과 */
+.sec-title{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;margin:6px 0 14px}
+.sec-title .zodiac{color:var(--g);font-size:26px}
+.dash{border:1.5px dashed var(--o);border-radius:10px;padding:14px;font-size:13px;line-height:1.5;text-align:center;white-space:pre-line}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.two h4{color:var(--o);font-size:15px;margin-bottom:8px}
+.two div div{background:var(--box);border-radius:10px;padding:14px 8px;font-size:12px;line-height:1.6;text-align:center;white-space:pre-line;min-height:70px;display:flex;align-items:center;justify-content:center}
+.oneline{background:var(--o);border-radius:12px;padding:16px;font-size:13px;line-height:1.5;text-align:center;font-weight:600;white-space:pre-line;margin:6px 0 34px}
+.tagline{color:var(--g);font-size:22px;font-weight:800;letter-spacing:-1px;margin:0 0 18px}
+.card{background:var(--card);border-radius:14px;padding:22px 18px;text-align:center;margin-bottom:16px}
+.card h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.card .tag{color:var(--o);font-size:15px;font-weight:700;margin-bottom:14px}
+.card p{font-size:12.5px;line-height:1.6;color:#eee;margin-bottom:12px;white-space:pre-line}
+.song{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:800;margin:34px 0 10px}
+.song span{color:var(--g);font-size:18px}
+.song-text{text-align:center;font-size:14px;font-weight:600;line-height:1.5;margin-bottom:24px;white-space:pre-line}
+.song-text b{color:var(--o)}
+
+/* 찰떡궁합 */
+.center-text{text-align:center}
+.m-top{font-size:30px;font-weight:800;letter-spacing:-1.5px}
+.m-name{color:var(--o);font-size:56px;font-weight:900;letter-spacing:-2px;margin:6px 0 22px}
+.photo{border:10px solid var(--o);aspect-ratio:1/1.1;background:#222 center top/cover;margin:0 8px 28px}
+.m-desc{font-size:20px;font-weight:700;line-height:1.35;margin-bottom:26px;letter-spacing:-1px}
+.m-desc mark{background:var(--g);color:#000;padding:0 4px}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#fff;color:#000;font-weight:700;padding:12px 20px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;z-index:9}
+.toast.on{opacity:1}
+
+.copyright{margin-top:40px;text-align:center;font-size:8px;line-height:1.4;color:#555;opacity:.6}
+
+
+/* 결과 화면 아이콘 */
+.icon{height:1.4em;width:auto}
+.oneline-wrap{display:flex;align-items:center;gap:10px;margin:6px 0 34px}
+.oneline-wrap .oneline{margin:0;flex:1}
+.icon-hat{width:44px;height:auto}
+.song-l{display:flex;align-items:center;gap:8px}
+
+/* 한 줄 평 말풍선 (디자인 반영) */
+.oneline-wrap{display:flex;align-items:flex-start;gap:0;margin:6px 0 34px}
+.icon-hat{width:72px;height:auto;flex:none}
+.oneline-wrap .oneline{
+  position:relative;flex:1;
+  margin:22px 0 0 24px;
+  padding:22px 18px;
+  border-radius:28px;
+  font-size:14px;font-weight:700;line-height:1.4;letter-spacing:-.5px;
+}
+.oneline-wrap .oneline::before{
+  content:"";position:absolute;left:-18px;top:10px;
+  width:12px;height:12px;border-radius:50%;background:var(--o);
+}
+
+/* ===== 디자인 크기에 맞춘 조정 ===== */
+/* 로고 */
+.logo{margin-top:40px}
+.logo img{width:125px}
+
+/* 시작 화면 외계인 */
+#screen-start .art{transform:translateX(18px) scale(1.07);transform-origin:center bottom}
+
+/* 생년월일 화면 외계인 */
+#screen-input .art.small{width:73%}
+
+/* 로딩 화면 링과 외계인 */
+.load-ring{width:245px;height:245px}
+.ring-spin{border:11px solid var(--g);border-top-color:#0a3d0a}
+.load-ring img{width:98%}
+
+/* ===== 결과 화면 아이콘 크기 (디자인 맞춤) ===== */
+#screen-result h2:nth-of-type(1) .icon{height:42px}   /* 총평 */
+#screen-result h2:nth-of-type(2) .icon{height:56px}   /* 띠별운세 */
+.song-l .icon{height:36px}                            /* 추천곡 음표 */
+.icon-hat{width:76px}                                 /* 한 줄 평 모자 외계인 */
+.sec-title{gap:10px}                                  /* 아이콘과 글자 사이 간격 */
+
+/* ===== 기종별 화면 맞춤 (신년운세 결과 화면 제외) ===== */
+.app{min-height:100vh;min-height:100dvh;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+
+/* 결과 화면 외에는 화면 높이에 딱 맞추기 */
+.app:not([data-screen="result"]){height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.app:not([data-screen="result"]) .screen.active{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+.app:not([data-screen="result"]) .logo{flex:none}
+.app:not([data-screen="result"]) .copyright{flex:none;margin-top:12px}
+
+/* 시작·입력 화면: 남는 공간에 외계인을 맞춰 넣기 */
+#screen-start .art,
+#screen-input .art.small{flex:1;min-height:0;width:100%;max-width:none;margin:16px 0 0;object-fit:contain;object-position:center bottom;transform:none}
+#screen-input .art.small{object-position:center}
+.hero{font-size:clamp(30px,9.4vw,42px)}
+.sub-green{font-size:clamp(19px,5.8vw,25px)}
+.title-green{font-size:clamp(26px,8vw,32px)}
+.btn{height:52px}
+
+/* 로딩 화면: 세로 가운데 정렬 */
+#screen-loading{justify-content:center}
+.load-title{margin:0 0 5vh;font-size:clamp(26px,8vw,34px)}
+.load-ring{flex:none;width:min(245px,62vw,32vh);height:min(245px,62vw,32vh);margin:0 auto 5vh}
+.load-msg{font-size:clamp(18px,5.6vw,24px)}
+
+/* 찰떡궁합 화면: 사진이 남는 높이를 채우기 */
+#screen-match .m-top{font-size:clamp(22px,7vw,30px)}
+#screen-match .m-name{font-size:clamp(40px,13vw,56px);margin:4px 0 2vh}
+#screen-match .photo{flex:1;min-height:140px;aspect-ratio:auto;margin-bottom:2.5vh}
+#screen-match .m-desc{font-size:clamp(16px,4.8vw,20px);margin-bottom:2vh}
+
+/* 화면 높이가 낮은 폰(작은 아이폰 등) */
+@media (max-height:700px){
+  .logo{margin-top:16px;margin-bottom:14px}
+  .logo img{width:100px}
+  .label{margin:10px 0 6px;font-size:19px}
+  .desc{margin:6px 0 14px}
+}
+
+.privacy{margin-top:14px;text-align:center;font-size:11px;line-height:1.5;color:#888}
+
+/* 결과 화면은 스크롤되는 긴 화면: 기종별 맞춤 해제 */
+.app[data-screen="result"]{height:auto;min-height:100vh;min-height:100dvh;display:block;overflow:visible}
+.app[data-screen="result"] .screen.active{display:block;overflow:visible}
+.app[data-screen="result"] .btn{height:52px;flex:none}
+.btn{flex:none}
+
+/* ===== 폰트: 제주돌담체 + 프리텐다드 볼드 ===== */
+@font-face{
+  font-family:'JejuDoldam';
+  src:url('fonts/Jejudoldam.ttf') format('truetype');
+  font-display:swap;
+}
+:root{--font-point:'JejuDoldam','Pretendard',sans-serif}
+
+/* 제주돌담체: 생년월일 창 문구 2개, 로딩 창 문구 */
+.ask,.foot,.load-msg{font-family:var(--font-point);font-weight:400}
+
+/* 나머지는 프리텐다드 볼드(700)로 통일 */
+body,button,input{font-weight:700}
+.hero,.sub-green,.title-green,.load-title,.sec-title,.tagline,.card h3,.song,.m-top,.m-name,.m-desc,.oneline{font-weight:700}
+
+/* 글자 크기 3~4px 키우기 */
+.hero{font-size:clamp(34px,10.2vw,46px)}               /* 시작 창 제목 */
+.sub-green{font-size:clamp(22px,6.6vw,29px)}           /* 카다판이 신년운세 봐드립니다 */
+.title-green{font-size:clamp(30px,9vw,36px)}           /* 여러분을 알려주세요! */
+.load-title{font-size:clamp(30px,9vw,38px)}            /* 신년운세와 찰떡궁합을 찾고 있어요 */
+.sec-title{font-size:28px}                              /* 총평, 띠별운세 */
+.sec-title .zodiac{font-size:30px}
+.song{font-size:28px}                                   /* 추천곡 */
+#screen-match .m-top{font-size:clamp(26px,8vw,34px)}   /* 당신의 찰떡궁합은 */
+#screen-match .m-name{font-size:clamp(44px,14vw,60px)} /* 아티스트 이름 */
+
+
+/* ===== 제목 글자: 프리텐다드 볼드 + 디자인 크기/자간 맞춤 ===== */
+
+/* 시작 창: 나와 찰떡궁합인 아티스트는 누구? / 카다판이 신년운세 봐드립니다. */
+#screen-start .hero{font-size:clamp(38px,12.5vw,54px);letter-spacing:-0.07em;line-height:1.18;font-weight:700}
+#screen-start .sub-green{font-size:clamp(24px,7.3vw,32px);letter-spacing:-0.06em;font-weight:700}
+
+/* 생년월일 입력 창: 여러분을 알려주세요! */
+#screen-input .title-green{font-size:clamp(34px,10.6vw,46px);letter-spacing:-0.06em;font-weight:700}
+
+/* 로딩 창: 신년운세와 찰떡궁합을 찾고 있어요 */
+#screen-loading .load-title{font-size:clamp(32px,9.6vw,42px);letter-spacing:-0.06em;line-height:1.3;font-weight:700}
+
+/* 운세 정리 창: 총평 / 띠별운세 / 추천곡 */
+#screen-result .sec-title{font-size:30px;letter-spacing:-0.05em;font-weight:700}
+#screen-result .sec-title .zodiac{font-size:32px;letter-spacing:-0.05em}
+#screen-result .song{font-size:30px;letter-spacing:-0.05em;font-weight:700}
+
+/* 찰떡궁합 창: 당신의 찰떡궁합은 / 아티스트 이름 */
+#screen-match .m-top{font-size:clamp(28px,8.6vw,36px);letter-spacing:-0.05em;font-weight:700}
+#screen-match .m-name{font-size:clamp(46px,14.5vw,64px);letter-spacing:-0.06em;font-weight:700}
+
+/* ===== 제목 글자: 더 붙고 길쭉하게 (글자 키우고 가로로 눌러서) ===== */
+
+/* 시작 창 */
+#screen-start .hero{font-size:clamp(42px,13.8vw,59px);letter-spacing:-0.09em;line-height:1.1;font-weight:700;transform:scaleX(.9);transform-origin:left center}
+#screen-start .sub-green{font-size:clamp(27px,8.1vw,35px);letter-spacing:-0.08em;font-weight:700;transform:scaleX(.9);transform-origin:left center}
+
+/* 생년월일 입력 창 */
+#screen-input .title-green{font-size:clamp(37px,11.6vw,50px);letter-spacing:-0.08em;font-weight:700;transform:scaleX(.9);transform-origin:left center}
+
+/* 로딩 창 (가운데 정렬) */
+#screen-loading .load-title{font-size:clamp(35px,10.5vw,46px);letter-spacing:-0.08em;line-height:1.25;font-weight:700;transform:scaleX(.9);transform-origin:center center}
+
+/* 운세 정리 창: 총평 / 띠별운세 / 추천곡 (아이콘은 찌그러지지 않게 되돌림) */
+#screen-result .sec-title{font-size:33px;letter-spacing:-0.07em;font-weight:700;transform:scaleX(.9);transform-origin:left center}
+#screen-result .sec-title .zodiac{font-size:35px}
+#screen-result .sec-title .icon{transform:scaleX(1.11)}
+#screen-result .song-l{font-size:33px;letter-spacing:-0.07em;font-weight:700;transform:scaleX(.9);transform-origin:left center}
+#screen-result .song-l .icon{transform:scaleX(1.11)}
+
+/* 찰떡궁합 창 (가운데 정렬) */
+#screen-match .m-top{font-size:clamp(31px,9.5vw,40px);letter-spacing:-0.07em;font-weight:700;transform:scaleX(.9);transform-origin:center center}
+#screen-match .m-name{font-size:clamp(50px,16vw,70px);letter-spacing:-0.08em;font-weight:700;transform:scaleX(.9);transform-origin:center center}
+
+/* ===== 띠별운세 제목 줄 (디자인 맞춤) ===== */
+#screen-result .sec-title.zodiac-title{gap:8px;margin:12px 0 10px;transform:none}
+#screen-result .sec-title.zodiac-title .icon{height:74px;transform:none}
+#screen-result .sec-title.zodiac-title .tt{font-size:36px;letter-spacing:-0.08em;font-weight:700;transform:scaleX(.9);transform-origin:left center}
+#screen-result .sec-title.zodiac-title .zodiac{font-size:38px;color:var(--g);letter-spacing:-0.08em;transform:scaleX(.9);transform-origin:left center;margin-left:-6px;display:inline-flex;align-items:center}
+#screen-result .sec-title.zodiac-title .zodiac::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--g);margin:0 14px 0 0;transform:scaleX(1.11)}
+#screen-result .tagline{font-size:25px;letter-spacing:-0.07em;font-weight:700;transform:scaleX(.9);transform-origin:left center;margin:0 0 18px}
+
+/* ===== 총평 옆 캐릭터 키우기 ===== */
+#screen-result .sec-title:not(.zodiac-title) .icon{height:64px;transform:none}
+#screen-result .sec-title:not(.zodiac-title){gap:8px}
+
+/* ===== 추천곡 영역 (디자인 맞춤) ===== */
+#screen-result .song{justify-content:flex-start;gap:24px;margin:34px 0 14px}
+#screen-result .song > span{
+  font-size:25px;color:var(--g);font-weight:700;
+  letter-spacing:-0.08em;transform:scaleX(.9);transform-origin:left center;
+  white-space:nowrap;
+}
+#screen-result .song-text{
+  font-size:15px;font-weight:600;line-height:1.55;
+  letter-spacing:-0.05em;margin-bottom:24px;
+}
+#screen-result .song-text b{color:var(--g)}
+
+/* ===== 추천곡: 세로로 깨지는 문제 해결 + 아티스트명 두 줄로 ===== */
+#screen-result .song{align-items:flex-start;gap:18px;margin:34px 0 14px}
+#screen-result .song-l{flex:none;white-space:nowrap;font-size:33px;letter-spacing:-0.07em;font-weight:700}
+#screen-result .song > span{
+  flex:1;min-width:0;white-space:normal;text-align:left;
+  font-size:23px;line-height:1.15;letter-spacing:-0.06em;
+  transform:none;margin-top:4px;
+}
+#screen-result .song-text{font-size:16.5px;line-height:1.55;letter-spacing:-0.05em}
+
+/* ===== 카드 글자 크기 ===== */
+#screen-result .card p{font-size:14px;line-height:1.65;letter-spacing:-0.04em}
+#screen-result .card .tag{font-size:17px;letter-spacing:0}
+
+/* ===== 모자 외계인 크기 ===== */
+.oneline-wrap .icon-hat{width:60px}
+
+/* ===== 띠별운세 제목: 눌림 해제 ===== */
+#screen-result .sec-title.zodiac-title .tt,
+#screen-result .sec-title.zodiac-title .zodiac{transform:none;letter-spacing:-0.06em}
+#screen-result .sec-title.zodiac-title .tt{font-size:37px}
+#screen-result .sec-title.zodiac-title .zodiac{font-size:39px}
+
+/* ===== 총평 글자 키우기 (띠별운세와 같은 크기) ===== */
+#screen-result .sec-title:not(.zodiac-title){font-size:37px;letter-spacing:-0.06em;font-weight:700;transform:none}
+
+/* ===== 띠 이름(개띠) 작게 ===== */
+#screen-result .sec-title.zodiac-title .zodiac{font-size:30px}
+#screen-result .sec-title.zodiac-title .zodiac::before{width:8px;height:8px;margin-right:12px}
+
+/* ===== 뒤로가기 버튼 ===== */
+.back{
+  position:fixed;z-index:20;
+  top:max(14px,env(safe-area-inset-top));
+  left:max(8px,calc(50% - 215px + 8px));
+  width:44px;height:44px;border:0;background:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.back:active{opacity:.6}
+.app[data-screen="start"] .back,
+.app[data-screen="loading"] .back{display:none}
+
+/* ===== 추천곡: 아티스트 - 곡명 줄바꿈 ===== */
+#screen-result .song > .song-t{flex:1;min-width:0}
+#screen-result .song .song-t .sa,
+#screen-result .song .song-t .st{display:inline-block}
+
+/* ===== 총평: 글자와 캐릭터 살짝 키우기 ===== */
+#screen-result .sec-title:not(.zodiac-title){font-size:41px;gap:10px}
+#screen-result .sec-title:not(.zodiac-title) .icon{height:72px}
+
+/* ===== 추천곡 아티스트 - 곡명: 원래 크기로, 곡명은 통째로 다음 줄 ===== */
+#screen-result .song > .song-t{
+  flex:1;min-width:0;
+  font-size:28px;line-height:1.2;letter-spacing:-0.06em;
+  white-space:normal;transform:none;
+}
+#screen-result .song .song-t .sa,
+#screen-result .song .song-t .st{display:inline-block}
+#screen-result .song > .song-t{font-size:32px}
