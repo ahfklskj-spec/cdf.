@@ -313,3 +313,38 @@ body,button,input{font-weight:700}
 #screen-result .song .song-t .sa,
 #screen-result .song .song-t .st{display:inline-block}
 #screen-result .song > .song-t{font-size:32px}
+
+/* ===== 아티스트 사진 잘림 방지 + 작은 화면 비율 축소 ===== */
+#screen-match .photo{
+  flex:0 1 auto;
+  width:min(100%, 330px);
+  max-height:42dvh;
+  aspect-ratio:1 / 1;
+  margin:0 auto 2.2vh;
+  background-color:#181818;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:contain; /* 사진 전체가 안 잘리게 표시 (꽉 채우려면 cover로 변경) */
+}
+
+@media (max-width:410px){
+  .app:not([data-screen="result"]){
+    zoom:0.94;
+  }
+}
+
+@media (max-width:365px){
+  .app:not([data-screen="result"]){
+    zoom:0.88;
+  }
+}
+
+@media (max-height:740px){
+  #screen-match .photo{
+    max-height:36dvh;
+  }
+  .load-ring{
+    width:min(210px,56vw,28vh);
+    height:min(210px,56vw,28vh);
+  }
+}
