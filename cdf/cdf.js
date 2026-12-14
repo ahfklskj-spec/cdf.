@@ -85,7 +85,6 @@ $('#btn-go').onclick = () => {
 const ZODIAC_EN = ['rat','ox','tiger','rabbit','dragon','snake','horse','sheep','monkey','rooster','dog','pig'];
 const icon = (file, cls = 'icon') => `<img class="${cls}" src="cdf_picture/${file}" alt="" onerror="this.remove()">`;
 
-
 function renderResult() {
   const { zodiac, element, zi } = state.user;
   const z = ZODIAC_DATA[zodiac], e = ELEMENT_DATA[element];
@@ -110,12 +109,19 @@ function renderResult() {
   $('#btn-match').onclick = renderMatch;
 }
 
+function getBandImageUrl(band) {
+  const fileName = band.image || `${band.name}.${BAND_IMAGE_EXT}`;
+  return `${BAND_IMAGE_DIR}/${fileName}`;
+}
+
 function renderMatch() {
   const band = findMatch(state.user);
+  const imgUrl = encodeURI(getBandImageUrl(band));
+  const fallbackBg = DEFAULT_BAND_IMAGE ? `, url('${encodeURI(DEFAULT_BAND_IMAGE)}')` : '';
   $('#screen-match').innerHTML = `
     <div class="m-top">당신의 찰떡궁합은</div>
     <div class="m-name">${band.name}</div>
-    <div class="photo" style="background-image:url('${encodeURI(band.image || `${BAND_IMAGE_DIR}/${band.name}.${BAND_IMAGE_EXT}`)}'), url('${DEFAULT_BAND_IMAGE}')"></div>
+    <div class="photo" style="background-image:url('${imgUrl}')${fallbackBg}"></div>
     <p class="m-desc">2027년 당신의 사주궁합과 가장 잘 맞는<br><mark>찰떡궁합 밴드</mark>를 찾았어요</p>
     <button class="btn" id="btn-time">찰떡궁합과 만날 수 있는 시간</button>`;
   $('#btn-time').onclick = () => (band.scheduleUrl || TIMETABLE_URL) ? window.open(band.scheduleUrl || TIMETABLE_URL, '_blank') : toast('타임테이블 준비 중이에요!');
