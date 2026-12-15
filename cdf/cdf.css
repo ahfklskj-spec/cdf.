@@ -343,3 +343,29 @@ body,button,input{font-weight:700}
 @media (max-height:740px){
   .load-ring{width:min(210px,56vw,28vh);height:min(210px,56vw,28vh)}
 }
+
+/* ===== 화면 비율 통일: 기종별 맞춤 해제 (반드시 파일 맨 아래) ===== */
+.app:not([data-screen="result"]){height:auto;min-height:100vh;min-height:100dvh;display:block;overflow:hidden;zoom:1}
+.app[data-screen="result"]{height:auto;min-height:100vh;min-height:100dvh;display:block;overflow:visible;zoom:1}
+.app:not([data-screen="result"]) .screen.active,
+.app[data-screen="result"] .screen.active{display:block;flex:none;min-height:0;overflow:visible}
+.app:not([data-screen="result"]) .copyright{flex:none;margin-top:40px}
+
+/* 로고와 입력 화면 여백 */
+.logo{margin-top:40px;margin-bottom:28px}
+.logo img{width:125px}
+.label{margin:18px 0 10px;font-size:22px}
+.desc{margin:8px 0 28px}
+
+/* 시작·입력 화면 캐릭터: 원래 크기로 */
+#screen-start .art{flex:none;min-height:0;width:100%;max-width:none;margin:30px 0 0;object-fit:fill;object-position:center;transform:translateX(18px) scale(1.07);transform-origin:center bottom}
+#screen-input .art.small{flex:none;min-height:0;width:73%;max-width:none;margin:12px auto;object-fit:fill;object-position:center;transform:none}
+
+/* 로딩 화면 */
+.load-title{margin:70px 0 60px}
+.load-ring{flex:none;width:245px;height:245px;margin:0 auto 60px}
+
+/* 찰떡궁합 화면: 사진 비율 고정, 이름은 한 줄 */
+#screen-match .photo{flex:none;width:auto;min-height:0;max-height:none;aspect-ratio:1 / 1.1;margin:0 8px 28px;background-color:#222;background-size:cover;background-position:center top;background-repeat:no-repeat}
+#screen-match .m-name{margin:6px 0 22px;white-space:nowrap}
+#screen-match .m-desc{margin-bottom:26px}
