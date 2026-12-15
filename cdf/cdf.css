@@ -369,3 +369,13 @@ body,button,input{font-weight:700}
 #screen-match .photo{flex:none;width:auto;min-height:0;max-height:none;aspect-ratio:1 / 1.1;margin:0 8px 28px;background-color:#222;background-size:cover;background-position:center top;background-repeat:no-repeat}
 #screen-match .m-name{margin:6px 0 22px;white-space:nowrap}
 #screen-match .m-desc{margin-bottom:26px}
+
+/* ===== 띠별운세 제목줄: 캐릭터 아래선에 맞추기 + 점 겹침 해결 ===== */
+#screen-result .sec-title.zodiac-title{align-items:flex-end;gap:10px}
+#screen-result .sec-title.zodiac-title .tt-wrap{display:flex;align-items:baseline;padding-bottom:6px;line-height:1}
+#screen-result .sec-title.zodiac-title .tt{font-size:37px;transform:none}
+#screen-result .sec-title.zodiac-title .zodiac{display:inline;font-size:30px;margin-left:0;transform:none;line-height:1}
+#screen-result .sec-title.zodiac-title .zodiac::before{display:inline-block;content:"";width:8px;height:8px;border-radius:50%;background:var(--g);margin:0 12px 0 14px;vertical-align:middle;transform:none}
+
+/* 나무만 타지 말고… 가운데 정렬 */
+#screen-result .tagline{text-align:center;transform-origin:center center}
