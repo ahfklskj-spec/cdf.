@@ -40,6 +40,7 @@ function elementScore(a, b) {
   if (KE[a] === b || KE[b] === a) return -2;
   return 0;
 }
+function hashStr(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
 function findMatch(user) {
   const scored = BANDS.map(b => {
     const [y, m, d] = b.debut.split('-').map(Number);
@@ -47,8 +48,8 @@ function findMatch(user) {
     return { band: b, score: zodiacScore(user.zi, a.zi) + elementScore(user.element, a.element) };
   });
   const top = Math.max(...scored.map(s => s.score));
-  const pool = scored.filter(s => s.score === top);               // 동점이면 랜덤
-  return pool[Math.floor(Math.random() * pool.length)].band;
+  const pool = scored.filter(s => s.score === top);               // 동점 후보
+  return pool[hashStr(user.birth) % pool.length].band;            // 생년월일로 고정 선택
 }
 
 /* ========== 화면 ========== */
@@ -77,7 +78,7 @@ $('#btn-go').onclick = () => {
   if (!ok) { $('#error').textContent = '생년월일을 정확히 입력해주세요.'; return; }
   $('#error').textContent = '';
   state.name = $('#name').value.trim() || '당신';
-  state.user = analyze(y, m, d);
+  state.user = { ...analyze(y, m, d), birth: `${y}-${m}-${d}` };
   show('loading');
   setTimeout(() => { renderResult(); show('result'); }, 2500);
 };
@@ -114,6 +115,18 @@ function getBandImageUrl(band) {
   return `${BAND_IMAGE_DIR}/${fileName}`;
 }
 
+function fitName() {
+  const el = $('.m-name');
+  if (!el) return;
+  el.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > el.clientWidth && size > 22) {
+    size -= 1;
+    el.style.fontSize = size + 'px';
+  }
+}
+window.addEventListener('resize', fitName);
+
 function renderMatch() {
   const band = findMatch(state.user);
   const imgUrl = encodeURI(getBandImageUrl(band));
@@ -126,4 +139,6 @@ function renderMatch() {
     <button class="btn" id="btn-time">찰떡궁합과 만날 수 있는 시간</button>`;
   $('#btn-time').onclick = () => (band.scheduleUrl || TIMETABLE_URL) ? window.open(band.scheduleUrl || TIMETABLE_URL, '_blank') : toast('타임테이블 준비 중이에요!');
   show('match');
+  fitName();
+  document.fonts.ready.then(fitName);
 }
