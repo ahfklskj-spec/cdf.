@@ -127,7 +127,7 @@ window.addEventListener('resize', () => { if ($('.app').dataset.screen === 'resu
 const SONG_SIZE = 36;   // 글자 크기(px) — "추천곡"(38px)보다 작게
 const SONG_LH = 1;      // 행간
 const SONG_STYLE = `flex:1;min-width:0;margin-top:0;transform:none;font-size:${SONG_SIZE}px;line-height:${SONG_LH};letter-spacing:-0.05em;white-space:normal`;
-const SONG_PART = `display:inline-block;line-height:${SONG_LH};vertical-align:top`;
+const SONG_PART = `display:inline-block;font-size:inherit;line-height:${SONG_LH};vertical-align:top`;
 
 function renderResult() {
   const { zodiac, element, zi } = state.user;
