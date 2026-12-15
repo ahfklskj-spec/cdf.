@@ -384,6 +384,3 @@ body,button,input{font-weight:700}
 #screen-result .song-l{font-size:38px}
 #screen-result .song-l .icon{height:40px}
 
-#screen-result .ln{display:block;width:max-content;margin:0 auto;white-space:nowrap}
-#screen-result .wrap .ln{width:auto;margin:0;white-space:normal}
-#screen-result .oneline{min-width:0}
