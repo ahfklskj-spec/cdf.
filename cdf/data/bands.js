@@ -2,7 +2,7 @@
 // name: 결과 화면에 표시되는 정식 이름 / debut: 'YYYY-MM-DD'
 // image·scheduleUrl은 팀별로 따로 넣고 싶을 때만 추가하세요. (없으면 아래 기본값 사용)
 const DEFAULT_BAND_IMAGE = '';   // 모든 팀 공통 사진 (교체하려면 이 파일을 바꾸세요)
-const TIMETABLE_URL = 'https://www.mintpaper.co.kr/posts/4888';  // 찰떡궁합과 만날 수 있는 시간
+const TIMETABLE_URL = 'https://www.instagram.com/p/DgrqyAEErxP/?img_index=1';  // 찰떡궁합과 만날 수 있는 시간
 const BAND_IMAGE_DIR = '/cdf./cdf/data/artist_picture';   // 사진 폴더
 const BAND_IMAGE_EXT = 'jpg';            // 확장자
 
