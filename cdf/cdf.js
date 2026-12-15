@@ -60,6 +60,7 @@ function show(id) {
   $('#screen-' + id).classList.add('active');
   $('.app').dataset.screen = id;
   window.scrollTo(0, 0);
+  if (id === 'result') { fitAll(); if (document.fonts) document.fonts.ready.then(fitAll); }
 }
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
 
@@ -86,23 +87,53 @@ $('#btn-go').onclick = () => {
 const ZODIAC_EN = ['rat','ox','tiger','rabbit','dragon','snake','horse','sheep','monkey','rooster','dog','pig'];
 const icon = (file, cls = 'icon') => `<img class="${cls}" src="cdf_picture/${file}" alt="" onerror="this.remove()">`;
 
+// 줄바꿈(\n)이 있는 글은 한 줄씩 묶어서, 좁은 폰에서는 글자를 살짝 줄여 한 줄에 맞춰요
+const lines = t => String(t).includes('\n')
+  ? String(t).split('\n').map(s => `<span class="ln">${s || '&nbsp;'}</span>`).join('')
+  : t;
+
+const FIT_SELECTORS = ['.dash', '.oneline', '.card p', '.song-text'];
+function fitAll() {
+  FIT_SELECTORS.forEach(sel => {
+    const els = [...document.querySelectorAll('#screen-result ' + sel)].filter(el => el.querySelector('.ln'));
+    if (!els.length) return;
+    els.forEach(el => { el.style.fontSize = ''; el.classList.remove('wrap'); });
+    const base = parseFloat(getComputedStyle(els[0]).fontSize);
+    let scale = 1;
+    els.forEach(el => {
+      const cs = getComputedStyle(el);
+      const avail = el.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+      const widest = Math.max(...[...el.querySelectorAll('.ln')].map(l => l.getBoundingClientRect().width));
+      if (!avail || !widest || widest <= avail) return;
+      const need = avail / widest;
+      if (need < 0.8) el.classList.add('wrap');   // 너무 길면 자동 줄바꿈 허용
+      else scale = Math.min(scale, need);
+    });
+    if (scale < 1) {
+      const size = Math.floor(base * scale * 20) / 20 - 0.1;
+      els.filter(el => !el.classList.contains('wrap')).forEach(el => el.style.fontSize = size + 'px');
+    }
+  });
+}
+window.addEventListener('resize', () => { if ($('.app').dataset.screen === 'result') fitAll(); });
+
 function renderResult() {
   const { zodiac, element, zi } = state.user;
   const z = ZODIAC_DATA[zodiac], e = ELEMENT_DATA[element];
   const wait = '<p style="text-align:center;color:#888;padding:20px 0">운세 데이터 준비 중이에요.</p>';
   let h = `<h2 class="sec-title">${icon('icon-summary.png')}총평</h2>`;
-  h += z ? `<div class="dash">${z.summary}</div>` : wait;
+  h += z ? `<div class="dash">${lines(z.summary)}</div>` : wait;                      // ← 바뀜 ①
   if (e) h += `<div class="two">
       <div><h4>신년 키워드</h4><div>${e.keywords}</div></div>
       <div><h4>기대하는 일자리</h4><div>${e.jobs}</div></div></div>
-    <div class="oneline-wrap">${icon('icon-hat.png', 'icon-hat')}<div class="oneline">${e.oneLine}</div></div>`;
+    <div class="oneline-wrap">${icon('icon-hat.png', 'icon-hat')}<div class="oneline">${lines(e.oneLine)}</div></div>`;   // ← 바뀜 ②
   h += `<h2 class="sec-title zodiac-title">${icon('zodiac/' + ZODIAC_EN[zi] + '.png')}<span class="tt-wrap"><span class="tt">띠별운세</span><span class="zodiac">${zodiac}띠</span></span></h2>`;
   if (z) {
     if (z.tagline) h += `<p class="tagline">${z.tagline}</p>`;
-    h += z.fortunes.map((f, i) => `<div class="card"><h3>${String(i + 1).padStart(2, '0')}. ${f.title}</h3><div class="tag">${f.tag}</div>${f.body.map(p => `<p>${p}</p>`).join('')}</div>`).join('');
+    h += z.fortunes.map((f, i) => `<div class="card"><h3>${String(i + 1).padStart(2, '0')}. ${f.title}</h3><div class="tag">${f.tag}</div>${f.body.map(p => `<p>${lines(p)}</p>`).join('')}</div>`).join('');   // ← 바뀜 ③
     const [sa, ...sr] = z.song.title.split(' - ');
     const songTitle = sr.length ? `<span class="sa">${sa} -</span> <span class="st">${sr.join(' - ')}</span>` : z.song.title;
-    h += `<div class="song"><div class="song-l">${icon('icon-music.png')}추천곡</div><span class="song-t">${songTitle}</span></div><div class="song-text">${z.song.text}</div>`;
+    h += `<div class="song"><div class="song-l">${icon('icon-music.png')}추천곡</div><span class="song-t">${songTitle}</span></div><div class="song-text">${lines(z.song.text)}</div>`;   // ← 바뀜 ④
   }
   h += `<button class="btn" id="btn-match">찰떡궁합 아티스트 보기</button>
   <p class="privacy">입력하신 생년월일은 본 콘텐츠의 운세 결과를 제공하는 데에만 사용되며,<br>이용 목적이 달성된 후 파기됩니다.</p>`;
