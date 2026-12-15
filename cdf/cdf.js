@@ -88,8 +88,9 @@ const ZODIAC_EN = ['rat','ox','tiger','rabbit','dragon','snake','horse','sheep',
 const icon = (file, cls = 'icon') => `<img class="${cls}" src="cdf_picture/${file}" alt="" onerror="this.remove()">`;
 
 // 줄바꿈(\n)이 있는 글은 한 줄씩 묶어서, 좁은 폰에서는 글자를 살짝 줄여 한 줄에 맞춰요
+const LN_STYLE = 'display:block;width:max-content;margin:0 auto;white-space:nowrap';
 const lines = t => String(t).includes('\n')
-  ? String(t).split('\n').map(s => `<span class="ln">${s || '&nbsp;'}</span>`).join('')
+  ? String(t).split('\n').map(s => `<span class="ln" style="${LN_STYLE}">${s || '&nbsp;'}</span>`).join('')
   : t;
 
 const FIT_SELECTORS = ['.dash', '.oneline', '.card p', '.song-text'];
@@ -97,21 +98,26 @@ function fitAll() {
   FIT_SELECTORS.forEach(sel => {
     const els = [...document.querySelectorAll('#screen-result ' + sel)].filter(el => el.querySelector('.ln'));
     if (!els.length) return;
-    els.forEach(el => { el.style.fontSize = ''; el.classList.remove('wrap'); });
+    els.forEach(el => {
+      el.style.fontSize = '';
+      el.querySelectorAll('.ln').forEach(l => l.style.cssText = LN_STYLE);
+    });
     const base = parseFloat(getComputedStyle(els[0]).fontSize);
     let scale = 1;
+    const wrapped = new Set();
     els.forEach(el => {
       const cs = getComputedStyle(el);
       const avail = el.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
       const widest = Math.max(...[...el.querySelectorAll('.ln')].map(l => l.getBoundingClientRect().width));
       if (!avail || !widest || widest <= avail) return;
       const need = avail / widest;
-      if (need < 0.8) el.classList.add('wrap');   // 너무 길면 자동 줄바꿈 허용
+      if (need < 0.8) wrapped.add(el);   // 너무 길면 자동 줄바꿈 허용
       else scale = Math.min(scale, need);
     });
+    wrapped.forEach(el => el.querySelectorAll('.ln').forEach(l => l.style.cssText = 'display:block;white-space:normal'));
     if (scale < 1) {
       const size = Math.floor(base * scale * 20) / 20 - 0.1;
-      els.filter(el => !el.classList.contains('wrap')).forEach(el => el.style.fontSize = size + 'px');
+      els.filter(el => !wrapped.has(el)).forEach(el => el.style.fontSize = size + 'px');
     }
   });
 }
