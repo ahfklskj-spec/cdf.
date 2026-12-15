@@ -123,6 +123,12 @@ function fitAll() {
 }
 window.addEventListener('resize', () => { if ($('.app').dataset.screen === 'result') fitAll(); });
 
+// 추천곡 아티스트-곡명 스타일 (여기 숫자만 바꾸면 크기/행간이 바뀌어요)
+const SONG_SIZE = 36;   // 글자 크기(px) — "추천곡"(38px)보다 작게
+const SONG_LH = 1;      // 행간
+const SONG_STYLE = `flex:1;min-width:0;margin-top:0;transform:none;font-size:${SONG_SIZE}px;line-height:${SONG_LH};letter-spacing:-0.05em;white-space:normal`;
+const SONG_PART = `display:inline-block;line-height:${SONG_LH};vertical-align:top`;
+
 function renderResult() {
   const { zodiac, element, zi } = state.user;
   const z = ZODIAC_DATA[zodiac], e = ELEMENT_DATA[element];
@@ -138,8 +144,8 @@ function renderResult() {
     if (z.tagline) h += `<p class="tagline">${lines(z.tagline, true)}</p>`;
     h += z.fortunes.map((f, i) => `<div class="card"><h3>${String(i + 1).padStart(2, '0')}. ${f.title}</h3><div class="tag">${f.tag}</div>${f.body.map(p => `<p>${lines(p)}</p>`).join('')}</div>`).join('');   // ← 바뀜 ③
     const [sa, ...sr] = z.song.title.split(' - ');
-    const songTitle = sr.length ? `<span class="sa">${sa} -</span> <span class="st">${sr.join(' - ')}</span>` : z.song.title;
-    h += `<div class="song"><div class="song-l">${icon('icon-music.png')}추천곡</div><span class="song-t">${songTitle}</span></div><div class="song-text">${lines(z.song.text)}</div>`;   // ← 바뀜 ④
+    const songTitle = sr.length ? `<span class="sa" style="${SONG_PART}">${sa} -</span> <span class="st" style="${SONG_PART}">${sr.join(' - ')}</span>` : z.song.title;
+    h += `<div class="song" style="align-items:center"><div class="song-l">${icon('icon-music.png')}추천곡</div><span class="song-t" style="${SONG_STYLE}">${songTitle}</span></div><div class="song-text">${lines(z.song.text)}</div>`;   // ← 바뀜 ④
   }
   h += `<button class="btn" id="btn-match">찰떡궁합 아티스트 보기</button>
   <p class="privacy">입력하신 생년월일은 본 콘텐츠의 운세 결과를 제공하는 데에만 사용되며,<br>이용 목적이 달성된 후 파기됩니다.</p>`;
