@@ -89,11 +89,11 @@ const icon = (file, cls = 'icon') => `<img class="${cls}" src="cdf_picture/${fil
 
 // 줄바꿈(\n)이 있는 글은 한 줄씩 묶어서, 좁은 폰에서는 글자를 살짝 줄여 한 줄에 맞춰요
 const LN_STYLE = 'display:block;width:max-content;margin:0 auto;white-space:nowrap';
-const lines = t => String(t).includes('\n')
+const lines = (t, force) => (force || String(t).includes('\n'))
   ? String(t).split('\n').map(s => `<span class="ln" style="${LN_STYLE}">${s || '&nbsp;'}</span>`).join('')
   : t;
 
-const FIT_SELECTORS = ['.dash', '.oneline', '.card p', '.song-text'];
+const FIT_SELECTORS = ['.dash', '.oneline', '.card p', '.song-text', '.tagline'];
 function fitAll() {
   FIT_SELECTORS.forEach(sel => {
     const els = [...document.querySelectorAll('#screen-result ' + sel)].filter(el => el.querySelector('.ln'));
@@ -132,10 +132,10 @@ function renderResult() {
   if (e) h += `<div class="two">
       <div><h4>신년 키워드</h4><div>${e.keywords}</div></div>
       <div><h4>기대하는 일자리</h4><div>${e.jobs}</div></div></div>
-    <div class="oneline-wrap">${icon('icon-hat.png', 'icon-hat')}<div class="oneline">${lines(e.oneLine)}</div></div>`;   // ← 바뀜 ②
+    <div class="oneline-wrap">${icon('icon-hat.png', 'icon-hat')}<div class="oneline" style="min-width:0">${lines(e.oneLine)}</div></div>`;   // ← 바뀜 ②
   h += `<h2 class="sec-title zodiac-title">${icon('zodiac/' + ZODIAC_EN[zi] + '.png')}<span class="tt-wrap"><span class="tt">띠별운세</span><span class="zodiac">${zodiac}띠</span></span></h2>`;
   if (z) {
-    if (z.tagline) h += `<p class="tagline">${z.tagline}</p>`;
+    if (z.tagline) h += `<p class="tagline">${lines(z.tagline, true)}</p>`;
     h += z.fortunes.map((f, i) => `<div class="card"><h3>${String(i + 1).padStart(2, '0')}. ${f.title}</h3><div class="tag">${f.tag}</div>${f.body.map(p => `<p>${lines(p)}</p>`).join('')}</div>`).join('');   // ← 바뀜 ③
     const [sa, ...sr] = z.song.title.split(' - ');
     const songTitle = sr.length ? `<span class="sa">${sa} -</span> <span class="st">${sr.join(' - ')}</span>` : z.song.title;
@@ -166,10 +166,12 @@ window.addEventListener('resize', fitName);
 
 function renderMatch() {
   const band = findMatch(state.user);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const who = state.name && state.name !== '당신' ? `${esc(state.name)}님의 찰떡궁합은` : '당신의 찰떡궁합은';
   const imgUrl = encodeURI(getBandImageUrl(band));
   const fallbackBg = DEFAULT_BAND_IMAGE ? `, url('${encodeURI(DEFAULT_BAND_IMAGE)}')` : '';
   $('#screen-match').innerHTML = `
-    <div class="m-top">당신의 찰떡궁합은</div>
+    <div class="m-top">${who}</div>
     <div class="m-name">${band.name}</div>
     <div class="photo" style="background-image:url('${imgUrl}')${fallbackBg}"></div>
     <p class="m-desc">2027년 당신의 사주궁합과 가장 잘 맞는<br><mark>찰떡궁합 밴드</mark>를 찾았어요</p>
