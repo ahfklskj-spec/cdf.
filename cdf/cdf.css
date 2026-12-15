@@ -386,9 +386,14 @@ body,button,input{font-weight:700}
 
 /* ===== 추천곡: 아티스트 - 곡명 크게 ===== */
 #screen-result .song > .song-t{
-  font-size:34px !important;
+  font-size:36px !important;
   line-height:1.2 !important;
   letter-spacing:-0.05em !important;
   margin-top:0 !important;
 }
 #screen-result .song{align-items:center}
+
+/* ===== 추천곡 두 줄일 때 행간 좁히기 ===== */
+#screen-result .song > .song-t{line-height:1 !important}
+#screen-result .song .song-t .sa,
+#screen-result .song .song-t .st{display:inline-block;line-height:1;vertical-align:top}
