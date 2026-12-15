@@ -96,7 +96,7 @@ function renderResult() {
       <div><h4>신년 키워드</h4><div>${e.keywords}</div></div>
       <div><h4>기대하는 일자리</h4><div>${e.jobs}</div></div></div>
     <div class="oneline-wrap">${icon('icon-hat.png', 'icon-hat')}<div class="oneline">${e.oneLine}</div></div>`;
-  h += `<h2 class="sec-title zodiac-title">${icon('zodiac/' + ZODIAC_EN[zi] + '.png')}<span class="tt">띠별운세</span> <span class="zodiac">${zodiac}띠</span></h2>`;
+  h += `<h2 class="sec-title zodiac-title">${icon('zodiac/' + ZODIAC_EN[zi] + '.png')}<span class="tt-wrap"><span class="tt">띠별운세</span><span class="zodiac">${zodiac}띠</span></span></h2>`;
   if (z) {
     if (z.tagline) h += `<p class="tagline">${z.tagline}</p>`;
     h += z.fortunes.map((f, i) => `<div class="card"><h3>${String(i + 1).padStart(2, '0')}. ${f.title}</h3><div class="tag">${f.tag}</div>${f.body.map(p => `<p>${p}</p>`).join('')}</div>`).join('');
