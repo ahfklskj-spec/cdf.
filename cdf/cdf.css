@@ -384,3 +384,11 @@ body,button,input{font-weight:700}
 #screen-result .song-l{font-size:38px}
 #screen-result .song-l .icon{height:40px}
 
+/* ===== 추천곡: 아티스트 - 곡명 크게 ===== */
+#screen-result .song > .song-t{
+  font-size:34px !important;
+  line-height:1.2 !important;
+  letter-spacing:-0.05em !important;
+  margin-top:0 !important;
+}
+#screen-result .song{align-items:center}
