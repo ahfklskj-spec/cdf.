@@ -179,7 +179,7 @@ function renderMatch() {
   const fallbackBg = DEFAULT_BAND_IMAGE ? `, url('${encodeURI(DEFAULT_BAND_IMAGE)}')` : '';
   $('#screen-match').innerHTML = `
     <div class="m-top">${who}</div>
-    <div class="m-name">${band.name}</div>
+    <div class="m-name" style="color:${bandColor}">${band.name}</div>
     <div class="photo" style="background-image:url('${imgUrl}')${fallbackBg};border-color:${bandColor}"></div>
     <p class="m-desc">2027년 당신의 사주궁합과 가장 잘 맞는<br><mark>찰떡궁합 밴드</mark>를 찾았어요</p>
     <button class="btn" id="btn-time">찰떡궁합과 만날 수 있는 시간</button>`;
