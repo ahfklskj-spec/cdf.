@@ -38,3 +38,10 @@ const BANDS = [
   { name: 'FuturePeerClub', debut: '2025-04-14', image: 'FuturePeerClub.jpg' },  // TODO 정식 이름 확인
   { name: '오월오일', debut: '2019-08-27', image: 'oo.jpg' },
 ];
+
+// 찰떡궁합 사진 테두리 색 (명단에 없는 팀은 기존 주황 #ff4d00)
+const BAND_COLORS = {};
+['Tokai', '까치산', '나상현씨밴드', '지소쿠리클럽', 'Dragon Pony', '극동아시아타이거즈', '터치드', '혁오', '실리카겔', 'Lacuna']
+  .forEach(n => BAND_COLORS[n] = '#1BCAD2');
+['FuturePeerClub', '산보', 'OYSTERS', '포져군단', 'LOW HIGH LOW', '초록불꽃소년단', 'THE SOLUTIONS', 'KARDI', 'LIFERADIO', 'IDIOTAPE']
+  .forEach(n => BAND_COLORS[n] = '#DFDFDF');
