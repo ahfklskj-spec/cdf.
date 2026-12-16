@@ -175,11 +175,12 @@ function renderMatch() {
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const who = state.name && state.name !== '당신' ? `${esc(state.name)}님의 찰떡궁합은` : '당신의 찰떡궁합은';
   const imgUrl = encodeURI(getBandImageUrl(band));
+  const bandColor = BAND_COLORS[band.name] || '#ff4d00';
   const fallbackBg = DEFAULT_BAND_IMAGE ? `, url('${encodeURI(DEFAULT_BAND_IMAGE)}')` : '';
   $('#screen-match').innerHTML = `
     <div class="m-top">${who}</div>
     <div class="m-name">${band.name}</div>
-    <div class="photo" style="background-image:url('${imgUrl}')${fallbackBg}"></div>
+    <div class="photo" style="background-image:url('${imgUrl}')${fallbackBg};border-color:${bandColor}"></div>
     <p class="m-desc">2027년 당신의 사주궁합과 가장 잘 맞는<br><mark>찰떡궁합 밴드</mark>를 찾았어요</p>
     <button class="btn" id="btn-time">찰떡궁합과 만날 수 있는 시간</button>`;
   $('#btn-time').onclick = () => (band.scheduleUrl || TIMETABLE_URL) ? window.open(band.scheduleUrl || TIMETABLE_URL, '_blank') : toast('타임테이블 준비 중이에요!');
